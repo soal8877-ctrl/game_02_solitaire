@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Классическая Косынка — карточный пасьянс в браузере" />
+  <title>Косынка — карточный пасьянс</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="game">
+    <header class="hud">
+      <h1 class="hud__title">Косынка</h1>
+      <div class="hud__stats">
+        <div class="stat">
+          <span class="stat__label">Ходы</span>
+          <span id="moves" class="stat__value">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">Время</span>
+          <span id="timer" class="stat__value">0:00</span>
+        </div>
+      </div>
+      <div class="hud__actions">
+        <button type="button" id="btn-new" class="btn">Новая игра</button>
+      </div>
+    </header>
+
+    <div id="board" class="board" aria-label="Игровое поле пасьянса">
+      <div class="top-row">
+        <div class="pile-slot" data-zone="stock">
+          <div id="stock" class="pile pile--stock" tabindex="0" role="button" aria-label="Колода"></div>
+        </div>
+        <div class="pile-slot" data-zone="waste">
+          <div id="waste" class="pile pile--waste"></div>
+        </div>
+        <div class="top-spacer"></div>
+        <div class="foundations">
+          <div class="pile-slot" data-zone="foundation" data-index="0">
+            <div class="pile pile--foundation" data-foundation="0"></div>
+          </div>
+          <div class="pile-slot" data-zone="foundation" data-index="1">
+            <div class="pile pile--foundation" data-foundation="1"></div>
+          </div>
+          <div class="pile-slot" data-zone="foundation" data-index="2">
+            <div class="pile pile--foundation" data-foundation="2"></div>
+          </div>
+          <div class="pile-slot" data-zone="foundation" data-index="3">
+            <div class="pile pile--foundation" data-foundation="3"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tableau" id="tableau">
+        <div class="pile-slot pile-slot--tableau" data-zone="tableau" data-index="0">
+          <div class="pile pile--tableau" data-tableau="0"></div>
+        </div>
+        <div class="pile-slot pile-slot--tableau" data-zone="tableau" data-index="1">
+          <div class="pile pile--tableau" data-tableau="1"></div>
+        </div>
+        <div class="pile-slot pile-slot--tableau" data-zone="tableau" data-index="2">
+          <div class="pile pile--tableau" data-tableau="2"></div>
+        </div>
+        <div class="pile-slot pile-slot--tableau" data-zone="tableau" data-index="3">
+          <div class="pile pile--tableau" data-tableau="3"></div>
+        </div>
+        <div class="pile-slot pile-slot--tableau" data-zone="tableau" data-index="4">
+          <div class="pile pile--tableau" data-tableau="4"></div>
+        </div>
+        <div class="pile-slot pile-slot--tableau" data-zone="tableau" data-index="5">
+          <div class="pile pile--tableau" data-tableau="5"></div>
+        </div>
+        <div class="pile-slot pile-slot--tableau" data-zone="tableau" data-index="6">
+          <div class="pile pile--tableau" data-tableau="6"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="drag-layer" class="drag-layer" hidden></div>
+  </div>
+
+  <div id="win-overlay" class="overlay" hidden>
+    <div class="overlay__card">
+      <h2>Победа!</h2>
+      <p id="win-stats"></p>
+      <button type="button" id="btn-win-new" class="btn">Сыграть ещё</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

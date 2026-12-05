@@ -1,0 +1,10 @@
+{
+  "name": "game-02-solitaire",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Косынка — карточный пасьянс",
+  "scripts": {
+    "dev": "npx --yes serve . -l 3000",
+    "preview": "npm run dev"
+  }
+}
